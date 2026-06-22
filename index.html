@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jebestin A — Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1A1A2E;
+    --paper:#FFF8EF;
+    --coral:#FF6B57;
+    --teal:#0FA88A;
+    --yellow:#FFC542;
+    --grape:#7C5CFF;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Sora',sans-serif;}
+
+  a{color:inherit; text-decoration:none;}
+
+  /* ===== NAV ===== */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 6%;
+    background:rgba(255,248,239,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--ink);
+  }
+  .logo{font-weight:800; font-size:1.2rem; letter-spacing:-0.5px;}
+  .logo span{color:var(--coral);}
+  nav ul{display:flex; gap:28px; list-style:none; margin:0; padding:0;}
+  nav a{font-weight:600; font-size:0.95rem; position:relative;}
+  nav a:after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:3px;background:var(--coral);transition:width .25s;}
+  nav a:hover:after{width:100%;}
+  @media(max-width:700px){ nav ul{display:none;} }
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:140px 6% 80px;
+    position:relative;
+  }
+  .blob{
+    position:absolute; border-radius:50%; filter:blur(2px); z-index:0; opacity:0.55;
+  }
+  .blob1{width:340px;height:340px; background:var(--yellow); top:8%; right:8%; animation:float 7s ease-in-out infinite;}
+  .blob2{width:220px;height:220px; background:var(--teal); bottom:6%; left:4%; animation:float 9s ease-in-out infinite reverse;}
+  @keyframes float{ 0%,100%{transform:translateY(0px);} 50%{transform:translateY(-25px);} }
+
+  .eyebrow{
+    display:inline-block; background:var(--ink); color:var(--paper);
+    font-weight:600; font-size:0.8rem; padding:6px 14px; border-radius:30px;
+    margin-bottom:22px; letter-spacing:0.5px; z-index:1;
+  }
+  .hero h1{
+    font-size:clamp(3rem, 9vw, 6.5rem);
+    line-height:0.95; margin:0 0 10px; font-weight:800; z-index:1; letter-spacing:-2px;
+  }
+  .hero h1 .hl{color:var(--coral); -webkit-text-stroke:0px;}
+  .role{
+    font-size:clamp(1.1rem,2.5vw,1.6rem); font-weight:600; color:var(--grape); margin-bottom:18px; z-index:1;
+  }
+  .bio{max-width:560px; font-size:1.05rem; line-height:1.6; z-index:1; margin-bottom:34px;}
+  .cta-row{display:flex; gap:16px; flex-wrap:wrap; z-index:1;}
+  .btn{
+    padding:14px 26px; border-radius:14px; font-weight:700; border:2.5px solid var(--ink);
+    box-shadow:5px 5px 0 var(--ink); transition:transform .15s, box-shadow .15s;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn:hover{transform:translate(-3px,-3px); box-shadow:8px 8px 0 var(--ink);}
+  .btn-fill{background:var(--coral); color:var(--ink);}
+  .btn-ghost{background:transparent; color:var(--ink);}
+
+  section{padding:90px 6%;}
+  .tag{
+    font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:1.5px;
+    color:var(--teal); margin-bottom:10px; display:block;
+  }
+  .sec-title{font-size:clamp(2rem,5vw,3rem); font-weight:800; margin:0 0 36px; letter-spacing:-1px;}
+
+  /* ===== ABOUT ===== */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:start;}
+  @media(max-width:800px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{font-size:1.05rem; line-height:1.75;}
+  .stat-card{
+    background:var(--card); border:2.5px solid var(--ink); border-radius:18px; padding:22px;
+    box-shadow:6px 6px 0 var(--ink); margin-bottom:18px;
+  }
+  .stat-card b{font-size:1.3rem; color:var(--coral);}
+
+  /* ===== SKILLS ===== */
+  .pills{display:flex; flex-wrap:wrap; gap:14px;}
+  .pill{
+    padding:10px 20px; border-radius:30px; font-weight:600; border:2.5px solid var(--ink);
+    background:var(--card); box-shadow:4px 4px 0 var(--ink); cursor:default;
+    transition:transform .15s;
+  }
+  .pill:hover{transform:translateY(-4px) rotate(-2deg);}
+  .pill:nth-child(odd){background:var(--yellow);}
+  .pill:nth-child(3n){background:var(--teal); color:#fff;}
+
+  /* ===== PROJECT (flip card signature) ===== */
+  .project-card{
+    background:var(--card); border:2.5px solid var(--ink); border-radius:22px;
+    box-shadow:8px 8px 0 var(--ink); padding:0; overflow:hidden;
+    display:grid; grid-template-columns:1fr 1fr;
+  }
+  @media(max-width:800px){.project-card{grid-template-columns:1fr;}}
+  .flip-zone{
+    perspective:1200px; padding:34px; background:var(--ink); color:var(--paper);
+    display:flex; align-items:center; justify-content:center; min-height:280px;
+  }
+  .flip-inner{
+    width:100%; max-width:320px; height:200px; position:relative; cursor:pointer;
+    transform-style:preserve-3d; transition:transform .7s; 
+  }
+  .flip-zone.flipped .flip-inner{transform:rotateY(180deg);}
+  .face{
+    position:absolute; inset:0; border-radius:16px; backface-visibility:hidden;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:18px; border:2px dashed rgba(255,248,239,0.4);
+  }
+  .face-front{background:#2c2c44;}
+  .face-back{background:var(--coral); color:var(--ink); transform:rotateY(180deg); border-style:solid; border-color:var(--ink);}
+  .face small{opacity:0.75; font-size:0.75rem; display:block; margin-top:6px;}
+  .face strong{font-size:1.05rem;}
+  .flip-hint{font-size:0.75rem; opacity:0.6; margin-top:14px; text-align:center;}
+
+  .project-text{padding:38px; display:flex; flex-direction:column; justify-content:center;}
+  .project-text h3{font-size:1.6rem; margin:0 0 12px;}
+  .project-text p{line-height:1.65; margin-bottom:18px;}
+  .stack-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;}
+  .stack-row span{
+    font-size:0.78rem; font-weight:700; background:var(--yellow); padding:4px 10px;
+    border-radius:8px; border:1.5px solid var(--ink);
+  }
+
+  .mini-projects{
+    display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:26px;
+  }
+  @media(max-width:800px){.mini-projects{grid-template-columns:1fr;}}
+  .mini-card{
+    background:var(--card); border:2.5px solid var(--ink); border-radius:18px; padding:28px;
+    box-shadow:6px 6px 0 var(--ink); transition:transform .2s, box-shadow .2s;
+  }
+  .mini-card:hover{transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--ink);}
+  .mini-card .icon{
+    width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    font-size:1.4rem; margin-bottom:16px; border:2px solid var(--ink);
+  }
+  .mini-card:nth-child(1) .icon{background:var(--teal); color:#fff;}
+  .mini-card:nth-child(2) .icon{background:var(--yellow);}
+  .mini-card h4{margin:0 0 8px; font-size:1.2rem; font-family:'Sora',sans-serif;}
+  .mini-card p{font-size:0.95rem; line-height:1.6; margin:0 0 16px; opacity:0.85;}
+
+  /* ===== CONTACT ===== */
+  .contact-box{
+    background:var(--grape); color:var(--paper); border-radius:28px; padding:60px 6%;
+    text-align:center; border:3px solid var(--ink); box-shadow:10px 10px 0 var(--ink);
+  }
+  .contact-box h2{font-size:clamp(2rem,5vw,3rem); margin:0 0 14px;}
+  .contact-box p{opacity:0.9; margin-bottom:30px;}
+  .contact-links{display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+  .contact-links .btn{background:var(--paper); color:var(--ink); border-color:var(--ink); box-shadow:5px 5px 0 #14122b;}
+  .contact-links .btn:hover{box-shadow:8px 8px 0 #14122b;}
+
+  footer{padding:30px 6%; text-align:center; font-size:0.85rem; opacity:0.6;}
+
+  @media (prefers-reduced-motion: reduce){
+    .blob{animation:none;}
+    .flip-inner{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">JEBESTIN<span>.A</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <span class="eyebrow">📍 Puducherry, India</span>
+  <h1>Hi, I'm<br><span class="hl">Jebestin A</span></h1>
+  <div class="role">Web Developer — building shops their first website</div>
+  <p class="bio">
+    I design and build dynamic websites for local businesses — shops that have never had an online presence before.
+    I also use web scraping (Apify) to find and connect with shops that need one, and build them clean, dynamic
+    sites they can manage entirely on their own.
+  </p>
+  <div class="cta-row">
+    <a class="btn btn-fill" href="#work">See my work →</a>
+    <a class="btn btn-ghost" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<section id="about">
+  <span class="tag">About</span>
+  <h2 class="sec-title">A bit about me</h2>
+  <div class="about-grid">
+    <p>
+      I'm Jebestin, a web developer from Puducherry. I like building things that solve a real problem for a real
+      small business — not just portfolio filler projects. My main focus right now is helping local shop owners
+      who don't have a website get one, easily and without the usual tech headache for them.
+      <br><br>
+      I find these shops using web scraping tools like Apify, reach out, and build them a clean, dynamic site they
+      can update themselves — no developer needed after handoff.
+    </p>
+    <div>
+      <div class="stat-card"><b>3+</b><br>Projects built end-to-end, from idea to live site</div>
+      <div class="stat-card"><b>100%</b><br>Dynamic content — clients update their own site, no code needed</div>
+      <div class="stat-card"><b>Open</b><br>Available for freelance & client projects right now</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <span class="tag">Toolbox</span>
+  <h2 class="sec-title">What I work with</h2>
+  <div class="pills">
+    <div class="pill">HTML</div>
+    <div class="pill">CSS</div>
+    <div class="pill">JavaScript</div>
+    <div class="pill">React</div>
+    <div class="pill">Node.js</div>
+    <div class="pill">Apify / Web Scraping</div>
+    <div class="pill">Firebase</div>
+    <div class="pill">Git & GitHub</div>
+  </div>
+</section>
+
+<section id="work">
+  <span class="tag">Featured Work</span>
+  <h2 class="sec-title">Shop website — fully dynamic</h2>
+  <div class="project-card">
+    <div class="flip-zone" id="flipZone">
+      <div>
+        <div class="flip-inner" id="flipInner">
+          <div class="face face-front">
+            <strong>Before</strong>
+            <small>Local shop, zero online presence</small>
+          </div>
+          <div class="face face-back">
+            <strong>After</strong>
+            <small>Live website, owner edits it directly</small>
+          </div>
+        </div>
+        <div class="flip-hint">👆 tap the card</div>
+      </div>
+    </div>
+    <div class="project-text">
+      <h3>Dynamic Shop Website</h3>
+      <p>
+        Built a website for a local shop that had no online presence at all. Every section — products, offers,
+        contact details — is dynamic, so the owner can update content anytime without touching code. This project
+        is also the template for outreach to other shops found through Apify scraping.
+      </p>
+      <div class="stack-row">
+        <span>React</span><span>Node.js</span><span>Firebase</span><span>Apify</span>
+      </div>
+      <a class="btn btn-fill" href="#contact" style="width:fit-content;">Want one like this? →</a>
+    </div>
+  </div>
+
+  <div class="mini-projects">
+    <div class="mini-card">
+      <div class="icon">🔍</div>
+      <h4>Shop Lead Scraper</h4>
+      <p>An Apify-based scraper that finds local shops with no website by pulling business listings, filtering
+      out ones that already have a site, and exporting clean leads ready for outreach.</p>
+      <div class="stack-row"><span>Apify</span><span>Node.js</span><span>JavaScript</span></div>
+    </div>
+    <div class="mini-card">
+      <div class="icon">🛍️</div>
+      <h4>Mini E-Commerce Storefront</h4>
+      <p>A lightweight storefront template for small shops to list products, prices, and offers online —
+      built to be reused and customized quickly for new clients.</p>
+      <div class="stack-row"><span>React</span><span>Firebase</span><span>CSS</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-box">
+    <h2>Let's build your shop a website</h2>
+    <p>No website yet? I can fix that — reach out below.</p>
+    <div class="contact-links">
+      <a class="btn" href="mailto:jebestin093@gmail.com">✉️ Email me</a>
+      <a class="btn" href="https://wa.me/919943791169" target="_blank">💬 WhatsApp</a>
+      <a class="btn" href="tel:+919943791169">📞 Call</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Jebestin A — Puducherry, India</footer>
+
+<script>
+  const zone = document.getElementById('flipZone');
+  zone.addEventListener('click', ()=> zone.classList.toggle('flipped'));
+</script>
+
+</body>
+</html>
